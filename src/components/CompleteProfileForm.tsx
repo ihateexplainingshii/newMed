@@ -3,14 +3,14 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
-
+import toast from "react-hot-toast";
 import {
   getDynamicCompleteInvitationSchema,
 } from "../features/auth/schemas/authSchemas";
 import { useCompleteInvitation } from "../features/auth/hooks/useCompleteInvitation";
 import { z } from "zod";
-import { decodeJwt } from "../lib/jwt"; // Utility to decode JWT client-side
-import { useSearchParams, useNavigate } from "react-router-dom"; // For token from URL
+import { decodeJwt } from "../lib/jwt";
+import { useSearchParams, useNavigate } from "react-router-dom";
 
 // Dummy Select component for gender, specialization etc.
 const Select = ({ children, ...props }: React.SelectHTMLAttributes<HTMLSelectElement>) => (
@@ -48,10 +48,7 @@ export function CompleteProfileForm() {
     }
   }, [token, navigate]);
 
-  // Dynamically set up form with zodResolver based on role
-  const formSchema = roleFromToken
-    ? getDynamicCompleteInvitationSchema(roleFromToken)
-    : z.object({}); // Empty schema if role isn't determined yet
+  const formSchema = getDynamicCompleteInvitationSchema(roleFromToken || "PATIENT");
 
   type FormValues = z.infer<typeof formSchema>;
 
@@ -59,30 +56,19 @@ export function CompleteProfileForm() {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<FormValues>({
+  } = useForm<any>({
     resolver: zodResolver(formSchema),
-    defaultValues: {
-      email: emailFromToken || "",
-      // Pre-fill email if available from token
-    },
   });
 
-  // Update default email value when emailFromToken changes
-  useEffect(() => {
-    if (emailFromToken) {
-      register("email", { value: emailFromToken }); // Manually register and set value
-    }
-  }, [emailFromToken, register]);
 
-
-  const { mutate: completeProfile, isLoading } = useCompleteInvitation();
+  const { mutate: completeProfile, isPending } = useCompleteInvitation();
 
   const onSubmit = (data: FormValues) => {
     if (!token) {
       toast.error("Invitation token is missing.");
       return;
     }
-    completeProfile({ ...data, token } as CompleteInvitationPayload);
+    completeProfile({ ...data, token } as any);
   };
 
   if (!emailFromToken || !roleFromToken) {
@@ -123,11 +109,11 @@ export function CompleteProfileForm() {
           id="fullName"
           type="text"
           placeholder="Full Name"
-          {...register("fullName")}
+          {...register("fullName" as any)}
           className={errors.fullName ? "border-red-500" : ""}
         />
         {errors.fullName && (
-          <p className="text-sm text-red-500 mt-1">{errors.fullName.message}</p>
+          <p className="text-sm text-red-500 mt-1">{String(errors.fullName.message)}</p>
         )}
       </div>
 
@@ -139,11 +125,11 @@ export function CompleteProfileForm() {
           id="phone"
           type="tel" // Use tel for phone numbers
           placeholder="Phone Number"
-          {...register("phone")}
+          {...register("phone" as any)}
           className={errors.phone ? "border-red-500" : ""}
         />
         {errors.phone && (
-          <p className="text-sm text-red-500 mt-1">{errors.phone.message}</p>
+          <p className="text-sm text-red-500 mt-1">{String(errors.phone.message)}</p>
         )}
       </div>
 
@@ -155,12 +141,12 @@ export function CompleteProfileForm() {
           id="password"
           type="password"
           placeholder="Password"
-          {...register("password")}
+          {...register("password" as any)}
           className={errors.password ? "border-red-500" : ""}
         />
         {errors.password && (
           <p className="text-sm text-red-500 mt-1">
-            {errors.password.message}
+            {String(errors.password.message)}
           </p>
         )}
       </div>
@@ -176,12 +162,12 @@ export function CompleteProfileForm() {
               id="specialization"
               type="text"
               placeholder="Specialization (e.g., Cardiology)"
-              {...register("specialization")}
+              {...register("specialization" as any)}
               className={errors.specialization ? "border-red-500" : ""}
             />
             {errors.specialization && (
               <p className="text-sm text-red-500 mt-1">
-                {errors.specialization.message}
+                {String(errors.specialization.message)}
               </p>
             )}
           </div>
@@ -193,12 +179,12 @@ export function CompleteProfileForm() {
               id="licenseNumber"
               type="text"
               placeholder="Medical License Number (RWF)"
-              {...register("licenseNumber")}
+              {...register("licenseNumber" as any)}
               className={errors.licenseNumber ? "border-red-500" : ""}
             />
             {errors.licenseNumber && (
               <p className="text-sm text-red-500 mt-1">
-                {errors.licenseNumber.message}
+                {String(errors.licenseNumber.message)}
               </p>
             )}
           </div>
@@ -211,12 +197,12 @@ export function CompleteProfileForm() {
               type="number"
               placeholder="Consultation Fee (RWF)"
               step="0.01" // Allow decimal for currency
-              {...register("consultationFee", { valueAsNumber: true })}
+              {...register("consultationFee" as any, { valueAsNumber: true })}
               className={errors.consultationFee ? "border-red-500" : ""}
             />
             {errors.consultationFee && (
               <p className="text-sm text-red-500 mt-1">
-                {errors.consultationFee.message}
+                {String(errors.consultationFee.message)}
               </p>
             )}
           </div>
@@ -233,12 +219,12 @@ export function CompleteProfileForm() {
               id="dateOfBirth"
               type="date" // HTML5 date input
               placeholder="Date of Birth"
-              {...register("dateOfBirth")}
+              {...register("dateOfBirth" as any)}
               className={errors.dateOfBirth ? "border-red-500" : ""}
             />
             {errors.dateOfBirth && (
               <p className="text-sm text-red-500 mt-1">
-                {errors.dateOfBirth.message}
+                {String(errors.dateOfBirth.message)}
               </p>
             )}
           </div>
@@ -248,7 +234,7 @@ export function CompleteProfileForm() {
             </label>
             <Select
               id="gender"
-              {...register("gender")}
+              {...register("gender" as any)}
               className={errors.gender ? "border-red-500" : ""}
             >
               <option value="">Select Gender</option>
@@ -258,7 +244,7 @@ export function CompleteProfileForm() {
             </Select>
             {errors.gender && (
               <p className="text-sm text-red-500 mt-1">
-                {errors.gender.message}
+                {String(errors.gender.message)}
               </p>
             )}
           </div>
@@ -268,9 +254,9 @@ export function CompleteProfileForm() {
       <Button
         type="submit"
         className="w-full bg-teal-500 hover:bg-teal-600"
-        disabled={isLoading}
+        disabled={isPending}
       >
-        {isLoading ? "Completing Profile..." : "Complete & Sign In"}
+        {isPending ? "Completing Profile..." : "Complete & Sign In"}
       </Button>
     </form>
   );

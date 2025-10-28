@@ -1,9 +1,9 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { 
   MessageSquare, 
   Send, 
   Search, 
-  Plus, 
   Phone, 
   Video, 
   Paperclip,
@@ -12,19 +12,16 @@ import {
   Archive,
   Trash2
 } from 'lucide-react';
-import { Card , CardContent, CardDescription, CardHeader, CardTitle} from '../../../components/ui/card';
 import { Button } from '../../../components/ui/button';
 import { Input } from '../../../components/ui/input';
 import { Badge } from '../../../components/ui/badge';
-import { Avatar, AvatarImage, AvatarFallback } from '../../../components/ui/avatar';
+import { Avatar, AvatarFallback } from '../../../components/ui/avatar';
 import { Textarea } from '../../../components/ui/textarea';
 import { ScrollArea } from '../../../components/ui/scroll-area';
 
-interface MessagesProps {
-  onNavigate: (page: string) => void;
-}
 
-export default function Messages({ onNavigate }: MessagesProps) {
+export default function Messages() {
+  const navigate = useNavigate();
   const [selectedChat, setSelectedChat] = useState<any>(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [newMessage, setNewMessage] = useState('');
@@ -191,7 +188,7 @@ export default function Messages({ onNavigate }: MessagesProps) {
                     className="md:hidden mr-2" 
                     onClick={() => setSelectedChat(null)}
                   >
-                    <ArrowLeft className="w-4 h-4" /> {/* You'll need to import ArrowLeft from 'lucide-react' */}
+                     {/* You'll need to import ArrowLeft from 'lucide-react' */}
                   </Button>
                   <Avatar className="w-10 h-10">
                     <AvatarFallback className="bg-green-100 text-green-700">
@@ -206,10 +203,10 @@ export default function Messages({ onNavigate }: MessagesProps) {
                   </div>
                 </div>
                 <div className="flex items-center space-x-2">
-                  <Button size="sm" variant="outline" onClick={() => onNavigate('appointments')}>
+                  <Button size="sm" variant="outline" onClick={() => navigate('appointments')}>
                     <Phone className="w-4 h-4" />
                   </Button>
-                  <Button size="sm" variant="outline" onClick={() => onNavigate('video')}>
+                  <Button size="sm" variant="outline" onClick={() => navigate('video')}>
                     <Video className="w-4 h-4" />
                   </Button>
                   <Button size="sm" variant="outline">
@@ -290,19 +287,19 @@ export default function Messages({ onNavigate }: MessagesProps) {
         ">
           <h3 className="font-semibold text-gray-900 mb-4">Patient Actions</h3>
           <div className="space-y-3">
-            <Button onClick={() => onNavigate('appointments')} className="w-full justify-start" variant="outline">
+            <Button onClick={() => navigate('appointments')} className="w-full justify-start" variant="outline">
               <Phone className="w-4 h-4 mr-2" />
               Schedule Call
             </Button>
-            <Button onClick={() => onNavigate('video')} className="w-full justify-start" variant="outline">
+            <Button onClick={() => navigate('video')} className="w-full justify-start" variant="outline">
               <Video className="w-4 h-4 mr-2" />
               Start Video Consultation
             </Button>
-            <Button onClick={() => onNavigate('prescriptions')} className="w-full justify-start" variant="outline">
+            <Button onClick={() => navigate('prescriptions')} className="w-full justify-start" variant="outline">
               <MessageSquare className="w-4 h-4 mr-2" />
               Send Prescription
             </Button>
-            <Button onClick={() => onNavigate('patients')} className="w-full justify-start" variant="outline">
+            <Button onClick={() => navigate('patients')} className="w-full justify-start" variant="outline">
               <Archive className="w-4 h-4 mr-2" />
               View Patient Record
             </Button>

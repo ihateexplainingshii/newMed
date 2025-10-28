@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { 
   Video, 
   VideoOff, 
@@ -18,15 +19,12 @@ import {
 } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../../components/ui/card';
 import { Button } from '../../../components/ui/button';
-import { Badge } from 'lucide-react';
-import { Avatar, AvatarImage, AvatarFallback} from '../../../components/ui/avatar';
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '../../../components/ui/dialog';
+import { Badge } from '../../../components/ui/badge';
+import { Avatar, AvatarFallback } from '../../../components/ui/avatar';
 
-interface VideoConsultationProps {
-  onNavigate: (page: string) => void;
-}
 
-export default function VideoConsultation({ onNavigate }: VideoConsultationProps) {
+export default function VideoConsultation() {
+  const navigate = useNavigate();
   const [isCallActive, setIsCallActive] = useState(false);
   const [isVideoOn, setIsVideoOn] = useState(true);
   const [isMicOn, setIsMicOn] = useState(true);
@@ -197,7 +195,7 @@ export default function VideoConsultation({ onNavigate }: VideoConsultationProps
             <Button
               size="lg"
               variant="outline"
-              onClick={() => onNavigate('messages')}
+              onClick={() => navigate('messages')}
               className="w-12 h-12 rounded-full text-white border-gray-600 hover:bg-gray-700"
             >
               <MessageSquare className="w-5 h-5" />
@@ -351,7 +349,7 @@ export default function VideoConsultation({ onNavigate }: VideoConsultationProps
                     </div>
                   </div>
                   <div className="flex items-center space-x-2">
-                    <Badge variant="outline">Completed</Badge>
+                    <Badge>Completed</Badge>
                     <Button size="sm" variant="outline">
                       View Notes
                     </Button>
@@ -394,7 +392,7 @@ export default function VideoConsultation({ onNavigate }: VideoConsultationProps
 
       {/* Quick Actions */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <Card className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => onNavigate('appointments')}>
+        <Card className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => navigate('appointments')}>
           <CardContent className="p-6 text-center">
             <Calendar className="w-12 h-12 text-blue-600 mx-auto mb-4" />
             <h3 className="font-semibold text-gray-900 mb-2">Schedule Call</h3>
@@ -402,7 +400,7 @@ export default function VideoConsultation({ onNavigate }: VideoConsultationProps
           </CardContent>
         </Card>
         
-        <Card className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => onNavigate('patients')}>
+        <Card className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => navigate('patients')}>
           <CardContent className="p-6 text-center">
             <Users className="w-12 h-12 text-green-600 mx-auto mb-4" />
             <h3 className="font-semibold text-gray-900 mb-2">Patient Records</h3>
@@ -410,7 +408,7 @@ export default function VideoConsultation({ onNavigate }: VideoConsultationProps
           </CardContent>
         </Card>
         
-        <Card className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => onNavigate('messages')}>
+        <Card className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => navigate('messages')}>
           <CardContent className="p-6 text-center">
             <MessageSquare className="w-12 h-12 text-purple-600 mx-auto mb-4" />
             <h3 className="font-semibold text-gray-900 mb-2">Messages</h3>

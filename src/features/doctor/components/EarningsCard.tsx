@@ -15,7 +15,7 @@ export function EarningsCard({ amount, change }: EarningsCardProps) {
       <CardContent>
         <div className="flex items-center space-x-2">
           <span className="text-4xl  font-bold text-gray-800">
-            {/* ${amount.toLocaleString()} */}
+            ${amount.toLocaleString()}
           </span>
           <span className="text-green-600 font-medium">{change}</span>
         </div>

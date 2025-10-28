@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { 
   Database, 
   Search, 
-  Filter, 
   Info, 
   AlertTriangle, 
   Shield, 
@@ -12,21 +12,19 @@ import {
   Zap,
   Clock
 } from 'lucide-react';
-import { Card , CardContent, CardDescription, CardHeader, CardTitle} from '../../../components/ui/card';
+import { Card, CardContent } from '../../../components/ui/card';
 import { Button } from '../../../components/ui/button';
 import { Input } from '../../../components/ui/input';
 import { Badge } from '../../../components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue  } from '../../../components/ui/select';
 import { Tabs , TabsContent, TabsList, TabsTrigger } from '../../../components/ui/tabs';
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger  } from '../../../components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../../../components/ui/dialog';
 
-interface DrugDatabaseProps {
-  onNavigate: (page: string) => void;
-}
 
-export default function DrugDatabase({ onNavigate }: DrugDatabaseProps) {
+export default function DrugDatabase() {
+  const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState('');
-  const [categoryFilter, setCategoryFilter] = useState('all');
+const [categoryFilter, setCategoryFilter] = useState("all");
   const [selectedDrug, setSelectedDrug] = useState<any>(null);
   const [showDrugDetail, setShowDrugDetail] = useState(false);
 
@@ -152,7 +150,7 @@ export default function DrugDatabase({ onNavigate }: DrugDatabaseProps) {
           <h1 className="text-2xl font-bold text-gray-900">Drug Database</h1>
           <p className="text-gray-600">Comprehensive medication information for safe prescribing</p>
         </div>
-        <Button onClick={() => onNavigate('prescriptions')} className="bg-green-600 hover:bg-green-700">
+        <Button onClick={() => navigate('prescriptions')} className="bg-green-600 hover:bg-green-700">
           <FileText className="w-4 h-4 mr-2" />
           Create Prescription
         </Button>
@@ -404,7 +402,7 @@ export default function DrugDatabase({ onNavigate }: DrugDatabaseProps) {
               <Button variant="outline" onClick={() => setShowDrugDetail(false)}>
                 Close
               </Button>
-              <Button onClick={() => onNavigate('prescriptions')} className="bg-green-600 hover:bg-green-700">
+              <Button onClick={() => navigate('prescriptions')} className="bg-green-600 hover:bg-green-700">
                 Prescribe This Medication
               </Button>
             </div>

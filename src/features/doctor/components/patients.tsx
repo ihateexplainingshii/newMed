@@ -1,9 +1,9 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { 
   Users, 
   Search, 
   Plus, 
-  Edit, 
   Eye, 
   Phone, 
   Mail, 
@@ -13,21 +13,18 @@ import {
   AlertCircle,
   CheckCircle
 } from 'lucide-react';
-import { Card,  CardContent, CardDescription, CardHeader, CardTitle } from '../../../components/ui/card';
+import { Card, CardContent } from '../../../components/ui/card';
 import { Button } from '../../../components/ui/button';
 import { Input } from '../../../components/ui/input';
 import { Badge } from '../../../components/ui/badge';
-import { Avatar,  AvatarImage, AvatarFallback } from '../../../components/ui/avatar';
+import { Avatar, AvatarFallback } from '../../../components/ui/avatar';
 import { Select ,  SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../../components/ui/select';
 import { Dialog,  DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger  } from '../../../components/ui/dialog';
 import { Label } from '../../../components/ui/label';
-import { Textarea } from '../../../components/ui/textarea';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../../components/ui/tabs';
-interface PatientsProps {
-  onNavigate: (page: string) => void;
-}
 
-export default function Patients({ onNavigate }: PatientsProps) {
+export default function Patients() {
+  const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState('');
   const [showNewPatient, setShowNewPatient] = useState(false);
   const [selectedPatient, setSelectedPatient] = useState<any>(null);
@@ -272,11 +269,11 @@ export default function Patients({ onNavigate }: PatientsProps) {
                 </div>
                 
                 <div className="flex items-center space-x-2">
-                  <Button size="sm" variant="outline" onClick={(e) => {e.stopPropagation(); onNavigate('appointments');}}>
+                  <Button size="sm" variant="outline" onClick={(e) => {e.stopPropagation(); navigate('appointments');}}>
                     <Calendar className="w-4 h-4 mr-1" />
                     Schedule
                   </Button>
-                  <Button size="sm" variant="outline" onClick={(e) => {e.stopPropagation(); onNavigate('prescriptions');}}>
+                  <Button size="sm" variant="outline" onClick={(e) => {e.stopPropagation(); navigate('prescriptions');}}>
                     <FileText className="w-4 h-4 mr-1" />
                     Prescribe
                   </Button>
@@ -374,7 +371,7 @@ export default function Patients({ onNavigate }: PatientsProps) {
               <TabsContent value="appointments" className="space-y-4">
                 <div className="flex justify-between items-center">
                   <Label>Appointment History</Label>
-                  <Button size="sm" onClick={() => onNavigate('appointments')} className="bg-green-600 hover:bg-green-700">
+                  <Button size="sm" onClick={() => navigate('appointments')} className="bg-green-600 hover:bg-green-700">
                     <Plus className="w-4 h-4 mr-1" />
                     Schedule New
                   </Button>
@@ -396,7 +393,7 @@ export default function Patients({ onNavigate }: PatientsProps) {
               <TabsContent value="prescriptions" className="space-y-4">
                 <div className="flex justify-between items-center">
                   <Label>Prescription History</Label>
-                  <Button size="sm" onClick={() => onNavigate('prescriptions')} className="bg-green-600 hover:bg-green-700">
+                  <Button size="sm" onClick={() => navigate('prescriptions')} className="bg-green-600 hover:bg-green-700">
                     <Plus className="w-4 h-4 mr-1" />
                     New Prescription
                   </Button>

@@ -1,14 +1,12 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { 
-  BarChart3, 
   TrendingUp, 
   Download, 
   Calendar, 
   Users, 
   FileText, 
   Activity,
-  DollarSign,
-  Clock,
   Star
 } from 'lucide-react';
 import { Card,  CardContent, CardDescription, CardHeader, CardTitle } from '../../../components/ui/card';
@@ -16,11 +14,9 @@ import { Button } from '../../../components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../../components/ui/select';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, BarChart, Bar, PieChart, Pie, Cell } from 'recharts';
 
-interface ReportsProps {
-  onNavigate: (page: string) => void;
-}
 
-export default function Analytics({ onNavigate }: ReportsProps) {
+export default function Analytics() {
+  const navigate = useNavigate();
   const [timeRange, setTimeRange] = useState('7days');
 
   const consultationData = [
@@ -304,7 +300,7 @@ export default function Analytics({ onNavigate }: ReportsProps) {
 
       {/* Quick Actions */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <Card className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => onNavigate('patients')}>
+        <Card className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => navigate('patients')}>
           <CardContent className="p-4 text-center">
             <Users className="w-8 h-8 text-blue-600 mx-auto mb-2" />
             <p className="font-medium text-gray-900">Patient List</p>
@@ -312,7 +308,7 @@ export default function Analytics({ onNavigate }: ReportsProps) {
           </CardContent>
         </Card>
         
-        <Card className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => onNavigate('appointments')}>
+        <Card className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => navigate('appointments')}>
           <CardContent className="p-4 text-center">
             <Calendar className="w-8 h-8 text-green-600 mx-auto mb-2" />
             <p className="font-medium text-gray-900">Appointments</p>
@@ -320,7 +316,7 @@ export default function Analytics({ onNavigate }: ReportsProps) {
           </CardContent>
         </Card>
         
-        <Card className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => onNavigate('prescriptions')}>
+        <Card className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => navigate('prescriptions')}>
           <CardContent className="p-4 text-center">
             <FileText className="w-8 h-8 text-purple-600 mx-auto mb-2" />
             <p className="font-medium text-gray-900">Prescriptions</p>

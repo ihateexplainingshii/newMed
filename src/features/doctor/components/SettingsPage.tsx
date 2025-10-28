@@ -1,6 +1,5 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { 
-  Settings, 
   User, 
   Bell, 
   Shield, 
@@ -20,11 +19,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../../components/ui
 import { Avatar, AvatarImage, AvatarFallback } from '../../../components/ui/avatar';
 import { Badge } from '../../../components/ui/badge'; // Corrected import for Badge
 
-interface SettingsPageProps {
-  onNavigate: (page: string) => void;
-}
 
-export default function SettingsPage({ onNavigate }: SettingsPageProps) {
+export default function SettingsPage() {
   const [profileData, setProfileData] = useState({
     firstName: 'Dr. Smith',
     lastName: 'Johnson',

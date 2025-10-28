@@ -16,7 +16,7 @@ export function LoginForm() {
     resolver: zodResolver(loginSchema),
   });
 
-  const { mutate: login, isLoading } = useLogin();
+  const { mutate: login, isPending } = useLogin();
 
   const onSubmit = (data: LoginFormValues) => {
     login(data);
@@ -63,8 +63,8 @@ export function LoginForm() {
         </div>
       </div>
 
-      <Button type="submit" className="w-full" disabled={isLoading}>
-        {isLoading ? "Logging In..." : "LOGIN"}
+      <Button type="submit" className="w-full" disabled={isPending}>
+        {isPending ? "Logging In..." : "LOGIN"}
       </Button>
 
       <p className="text-center text-sm mt-4">

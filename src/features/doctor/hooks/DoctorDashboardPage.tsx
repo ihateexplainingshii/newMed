@@ -58,9 +58,9 @@ export default function DoctorDashboardPage() {
 
         {/* Bottom row: Patient Satisfaction, Earnings, Pending Tasks */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:col-span-2">
-          <PatientSatisfactionCard data={data.patientSatisfaction} />
-          <EarningsCard data={data.earnings} />
-          <PendingTasksCard data={data.pendingTasks} />
+          <PatientSatisfactionCard rating={data.patientSatisfaction.rating} reviewCount={data.patientSatisfaction.reviewCount} />
+          <EarningsCard amount={data.earnings.amount} change={data.earnings.change} />
+          <PendingTasksCard prescriptions={data.pendingTasks.prescriptions} reports={data.pendingTasks.reports} messages={data.pendingTasks.messages} />
         </div>
       </div>
     </div>

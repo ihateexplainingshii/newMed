@@ -32,34 +32,21 @@ const doctorFieldsSchema = z.object({
 
 // Patient specific fields
 const patientFieldsSchema = z.object({
-  dateOfBirth: z.string().min(1, "Date of Birth is required"), // Consider using z.date() and date picker
-  gender: z.enum(["MALE", "FEMALE", "OTHER"], {
-    errorMap: () => ({ message: "Gender is required" }),
-  }),
+  dateOfBirth: z.string().min(1, "Date of Birth is required"),
+  gender: z.enum(["MALE", "FEMALE", "OTHER"], { message: "Gender is required" }),
 });
 
-// A union type or refined schema for the full form, depending on role
-export const completeInvitationSchema = baseCompleteInvitationSchema
-  .partial() // Make all optional initially
-  .superRefine((data, ctx) => {
-    // This refine will be handled dynamically in the component based on the role
-    // For Zod, we can combine with .and() or use effects for full validation
-    // For frontend dynamic validation, we'll construct the schema on the fly or validate manually.
-    // However, for simplicity here, we define base and then handle dynamic parts in component.
-    // A more robust Zod approach would use .and() or discriminated unions if the role was part of form.
-  });
+export const completeInvitationSchema = baseCompleteInvitationSchema;
 
 export type CompleteInvitationFormValues = z.infer<typeof baseCompleteInvitationSchema> &
   Partial<z.infer<typeof doctorFieldsSchema>> &
   Partial<z.infer<typeof patientFieldsSchema>>;
 
-// Helper to get schema based on role (used in component)
 export const getDynamicCompleteInvitationSchema = (role: string) => {
-  let schema = baseCompleteInvitationSchema;
   if (role === "DOCTOR") {
-    schema = schema.and(doctorFieldsSchema);
+    return baseCompleteInvitationSchema.merge(doctorFieldsSchema);
   } else if (role === "PATIENT") {
-    schema = schema.and(patientFieldsSchema);
+    return baseCompleteInvitationSchema.merge(patientFieldsSchema);
   }
-  return schema;
+  return baseCompleteInvitationSchema;
 };

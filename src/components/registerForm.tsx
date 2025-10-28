@@ -16,7 +16,7 @@ export function RegisterForm() {
     resolver: zodResolver(registerSchema),
   });
 
-  const { mutate: registerUser, isLoading } = useRegisterPatient();
+  const { mutate: registerUser, isPending } = useRegisterPatient();
 
   const onSubmit = (data: RegisterFormValues) => {
     registerUser(data);
@@ -74,8 +74,8 @@ export function RegisterForm() {
         )}
       </div>
 
-      <Button type="submit" className="w-full bg-teal-500 hover:bg-teal-600" disabled={isLoading}>
-        {isLoading ? "Signing Up..." : "SIGN UP"}
+      <Button type="submit" className="w-full bg-teal-500 hover:bg-teal-600" disabled={isPending}>
+        {isPending ? "Signing Up..." : "SIGN UP"}
       </Button>
 
       <p className="text-center text-sm mt-4">

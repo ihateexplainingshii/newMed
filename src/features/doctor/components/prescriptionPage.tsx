@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { 
   FileText, 
   Plus, 
@@ -11,23 +12,22 @@ import {
   Download,
   Edit,
   Trash2
-} from 'lucide-react';
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../../components/ui/card';
+} from 'lucide-react';
+import { Card, CardContent } from '../../../components/ui/card';
+
 import { Button } from '../../../components/ui/button';
 import { Input } from '../../../components/ui/input';
 import { Badge } from '../../../components/ui/badge';
-import { Avatar, AvatarImage, AvatarFallback } from '../../../components/ui/avatar';
+import { Avatar, AvatarFallback } from '../../../components/ui/avatar';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../../components/ui/select';
 import { Dialog , DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger} from '../../../components/ui/dialog';
 import { Label } from '../../../components/ui/label';
 import { Textarea } from '../../../components/ui/textarea';
 
-interface PrescriptionsProps {
-  onNavigate: (page: string) => void;
-}
 
-export default function Prescriptions({ onNavigate }: PrescriptionsProps) {
+export default function Prescriptions() {
+  const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [showNewPrescription, setShowNewPrescription] = useState(false);
@@ -397,7 +397,7 @@ export default function Prescriptions({ onNavigate }: PrescriptionsProps) {
               <h3 className="text-lg font-semibold text-gray-900 mb-2">Need drug information?</h3>
               <p className="text-gray-600">Access our comprehensive drug database for dosing, interactions, and more.</p>
             </div>
-            <Button onClick={() => onNavigate('database')} className="bg-blue-600 hover:bg-blue-700">
+            <Button onClick={() => navigate('database')} className="bg-blue-600 hover:bg-blue-700">
               Open Drug Database
             </Button>
           </div>

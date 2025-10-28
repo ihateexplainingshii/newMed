@@ -1,10 +1,10 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { 
   Calendar, 
   Clock, 
   Plus, 
   Search, 
-  Filter, 
   Video, 
   Phone, 
   MessageSquare,
@@ -13,24 +13,22 @@ import {
   CheckCircle,
   AlertCircle
 } from 'lucide-react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../../components/ui/card';
+import { Card, CardContent } from '../../../components/ui/card';
 import { Button } from '../../../components/ui/button';
 import { Input } from '../../../components/ui/input';
 import { Badge } from '../../../components/ui/badge';
 import { Avatar, AvatarFallback } from '../../../components/ui/avatar';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../../components/ui/select';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '../../../components/ui/dialog';
-import { Label } from 'recharts';
+import { Label } from '../../../components/ui/label';
 import { Textarea } from '../../../components/ui/textarea';
 
-interface AppointmentsProps {
-  onNavigate: (page: string) => void;
-}
 
-export default function Appointments({ onNavigate }: AppointmentsProps) {
+export default function Appointments() {
+  const navigate = useNavigate();
   const [selectedDate, setSelectedDate] = useState(new Date().toISOString().split('T')[0]);
   const [searchTerm, setSearchTerm] = useState('');
-  const [statusFilter, setStatusFilter] = useState('all');
+const [statusFilter, setStatusFilter] = useState("all");
   const [showNewAppointment, setShowNewAppointment] = useState(false);
 
   const appointments = [
@@ -269,13 +267,13 @@ export default function Appointments({ onNavigate }: AppointmentsProps) {
                 
                 <div className="flex flex-col sm:flex-row items-end sm:items-center space-y-2 sm:space-y-0 sm:space-x-2 ml-4">
                   {appointment.status === 'in-progress' && (
-                    <Button size="sm" onClick={() => onNavigate('video')} className="bg-green-600 hover:bg-green-700 whitespace-nowrap">
+                    <Button size="sm" onClick={() => navigate('video')} className="bg-green-600 hover:bg-green-700 whitespace-nowrap">
                       <Video className="w-4 h-4 mr-1" />
                       Join Call
                     </Button>
                   )}
                   {appointment.type === 'Video Consultation' && appointment.status === 'confirmed' && (
-                    <Button size="sm" variant="outline" onClick={() => onNavigate('video')} className="whitespace-nowrap">
+                    <Button size="sm" variant="outline" onClick={() => navigate('video')} className="whitespace-nowrap">
                       <Video className="w-4 h-4 mr-1" />
                       Start Video
                     </Button>
@@ -284,7 +282,7 @@ export default function Appointments({ onNavigate }: AppointmentsProps) {
                     <Button size="sm" variant="outline" className="p-2">
                       <Phone className="w-4 h-4" />
                     </Button>
-                    <Button size="sm" variant="outline" onClick={() => onNavigate('messages')} className="p-2">
+                    <Button size="sm" variant="outline" onClick={() => navigate('messages')} className="p-2">
                       <MessageSquare className="w-4 h-4" />
                     </Button>
                     <Button size="sm" variant="outline" className="p-2">
